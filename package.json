@@ -1,0 +1,29 @@
+{
+  "name": "spin-cockpit-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cockpit Harness capabilities, ported as installable DeepSeek Harness (dsh) bundles.",
+  "license": "MIT",
+  "author": "spin-ai",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm --filter spin-cockpit-shared build && pnpm -r --filter '!spin-cockpit-shared' --workspace-concurrency=1 typecheck",
+    "test": "pnpm -r test",
+    "verify": "pnpm typecheck && pnpm build && pnpm test && pnpm smoke",
+    "pack:all": "pnpm -r --filter 'spin-cockpit-*' exec pnpm pack",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.28.2"
+  }
+}

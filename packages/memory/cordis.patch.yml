@@ -1,0 +1,3 @@
+- insert:
+    - id: cockpit-memory
+      name: spin-cockpit-memory

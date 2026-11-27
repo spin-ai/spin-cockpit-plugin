@@ -1,0 +1,15 @@
+# Local development overlay: loads the built bundles without installing them.
+# Run from the repository root:
+#   pnpm build
+#   dsh web --patch ./examples/cockpit.patch.yml
+#
+# Relative plugin paths resolve beside this file.
+- insert:
+    - id: cockpit-docs
+      name: '../packages/docs/lib/index.js'
+    - id: cockpit-wiki
+      name: '../packages/wiki/lib/index.js'
+      config:
+        dataDir: '.runtime/wiki'
+    - id: cockpit-vision
+      name: '../packages/vision/lib/index.js'

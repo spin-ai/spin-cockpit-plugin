@@ -1,0 +1,5 @@
+declare module 'epub2'
+declare module 'mammoth'
+declare module 'officeparser'
+declare module 'unpdf'
+declare module 'xlsx'

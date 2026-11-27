@@ -1,0 +1,37 @@
+{
+  "name": "spin-cockpit-shared",
+  "version": "0.1.0",
+  "description": "Shared, host-agnostic parsers and storage helpers for the spin-cockpit-plugin bundles.",
+  "license": "MIT",
+  "author": "spin-ai",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "lib/**/*.d.ts.map"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "epub2": "^3.0.2",
+    "mammoth": "^1.13.0",
+    "officeparser": "^8.4.1",
+    "unpdf": "^2.1.0",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

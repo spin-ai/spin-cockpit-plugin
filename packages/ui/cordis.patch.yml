@@ -1,0 +1,3 @@
+- insert:
+    - id: cockpit-ui
+      name: spin-cockpit-ui
